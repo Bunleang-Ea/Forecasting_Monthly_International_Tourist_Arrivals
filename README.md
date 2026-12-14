@@ -1,87 +1,90 @@
-# TSA301 — [Project title]
+# TSA301 — Forecasting Monthly International Tourist Arrivals to Cambodia
 
-DSE Year 3 — M2 | Group [Gxx]
+DSE Year 3 — M2 | Group `[Gxx — update group number]`
 
-Project Scaffold v6 (assessed work only) — companion to the TSA301 Final Project Guide v5 (9 December 2026). Replace bracketed text with your own project information.
+Project Scaffold v6 (assessed work only) — companion to the TSA301 Final Project Guide v5 (9 December 2026).
 
 ## Project overview
-[Real-world decision, problem, intended user and objective]
+Tourism and hospitality businesses, airlines, and public planners at Cambodia's Ministry of Tourism must make capacity, staffing, scheduling, and marketing decisions several months ahead of seasonal demand swings. This project develops and evaluates a leakage-safe monthly time series forecasting pipeline to predict **monthly international tourist arrivals to Cambodia** **6 months ahead ($h = 6$)**, helping decision-makers prepare for peak cool/dry travel months (`Nov–Mar`) and manage costs during lower monsoon months (`May–Sep`).
 
 ## Team
 | Name | GitHub username | Primary responsibility |
 |---|---|---|
-| ... | ... | ... |
+| Bunleang Ea | `@Bunleang-Ea` | Project lead, repository setup, timestamp audit & training EDA (`01_data_exploration.ipynb`) |
+| `[Member 2 Name]` | `@[github-username-2]` | Data provenance documentation (`data/README.md`), data preparation & Seasonal Naive baseline (`02`–`03`) |
+| `[Member 3 Name]` | `@[github-username-3]` | Exponential Smoothing / taught model implementation & validation comparison (`04`–`05`) |
+| `[Member 4 Name (if applicable)]` | `@[github-username-4]` | Final future forecast, decision-support interpretation & presentation (`06`, `docs/presentation.pdf`) |
 
 ## Data and forecasting task
-- Source, licence and access date:
-- Time index, units and frequency:
-- Target variable:
-- Forecast horizon (number of periods):
-- Expected use of forecast:
-- Data quality and limitations:
+- **Source, licence and access date:** Ministry of Tourism of Cambodia — Tourism Statistics Department (*Monthly Tourism Statistics Reports*, [https://www.tourism.gov.kh](https://www.tourism.gov.kh)); publicly published aggregate government statistics permitted for academic analysis; accessed 14 December 2026 (`data/raw/InternationalTouristArrivalstoCambodia2018-2025.csv`). See [data/README.md](data/README.md).
+- **Time index, units and frequency:** Monthly timestamps (`Date`, Month Start `MS`: `2018-01-01` to `2025-10-01`, `94` consecutive months); units in **persons** (inbound international tourist arrivals per month); annual seasonal cycle $m = 12$.
+- **Target variable:** `Number_of_tourists` (monthly total international tourist arrivals to Cambodia).
+- **Forecast horizon (number of periods):** **$h = 6$ months** (fixed multi-step 6-month ahead forecast).
+- **Expected use of forecast:** Half-year operational planning for hotel room inventory, hospitality workforce scheduling, airline/border staffing, and seasonal tourism promotion campaigns.
+- **Data quality and limitations:**
+  - Complete monthly coverage across all `94` months (`0` missing values, `0` duplicate timestamps, `0` missing calendar months; annual totals verified against official Ministry of Tourism reports).
+  - Contains a major real-world **structural break in 2020–2021** caused by COVID-19 border closures (dropping to `4,841` arrivals in April 2020), followed by sustained recovery in `2022–2024`. Univariate historical series also cannot directly capture sudden external policy, airline capacity, or macroeconomic shocks.
 
 ## Methodology
-[EDA, preprocessing, baseline, selected model(s), chronological validation and leakage safeguards. Explain changes as you learn.]
+- **Chronological split & leakage safeguards (locked at `A3.1` before EDA):**
+  - **Training set:** `2018-01` to `2024-10` (`82` months) — used exclusively for exploratory visualizations, autocorrelation checks, preprocessing rules, and initial parameter fitting.
+  - **Validation set:** `2024-11` to `2025-04` (`6` months, 1 full horizon $h = 6$) — reserved for comparing candidate models in `A3.2` and `A3.3`.
+  - **Held-out test set:** `2025-05` to `2025-10` (`6` months, 1 full horizon $h = 6$) — kept completely untouched until model selection and evaluation rules are frozen in `A3.3`.
+- **Exploratory findings (`A3.1`):** Training plots ([01_train_time_plot.png](results/figures/01_train_time_plot.png), [01_train_seasonal_plot.png](results/figures/01_train_seasonal_plot.png), [01_train_acf_plot.png](results/figures/01_train_acf_plot.png)) show strong 12-month seasonality (`Nov–Mar` peak, `May–Sep` trough), high positive autocorrelation across short lags, and a sharp 2020–2021 pandemic regime shift followed by recovery.
+- **Planned models (`A3.2`–`A3.3`):**
+  - *Baseline:* **Seasonal Naive ($m = 12$)** benchmark aligned to the 6-month forecast horizon.
+  - *Taught candidate models:* **Simple Exponential Smoothing (SES)** and **Holt-Winters Seasonal Exponential Smoothing**, which adapt effectively to post-COVID level shifts and 12-month seasonality (with optional SARIMA/window comparison later if supported by validation evidence).
 
 ## Results
+*(To be populated in `A3.2` and `A3.3` using identical validation and frozen test protocols.)*
+
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
 |---|---:|---:|---:|---:|
-| Naive baseline | | | | |
-| Selected model | | | | |
-
-[Compare models using identical evaluation timestamps, horizon and information available at forecast time. Interpret the results and link to plots.]
+| Seasonal Naive baseline ($m=12$) | *Pending A3.2* | *Pending A3.2* | *Pending A3.3* | *Pending A3.3* |
+| Selected model (Exponential Smoothing) | *Pending A3.2* | *Pending A3.2* | *Pending A3.3* | *Pending A3.3* |
 
 ## Final forecast and decision support
-[Forecast dates, units, interpretation, assumptions, limitations and practical use.]
+*(To be completed in `A4.1` / `06_final_forecast.ipynb` for future months `2025-11` to `2026-04`.)*
 
 ## Repository setup and reproduction
-1. Extract the starter ZIP. Create one GitHub repository per group, named e.g. `TSA301-M2-G01-Crop-Price-Forecasting`. Upload the **contents** of the `tsa301-project` folder (not the ZIP). Include `.gitignore`. Private or public is acceptable; invite every team member and give the lecturer access. Keep restricted data and personal information out of Git.
-2. Clone your repository or download and extract its ZIP. From the repository root, install the packages: `python -m pip install -r requirements.txt`.
-3. Run `jupyter notebook`. Study the separately distributed TSA301 Learning Materials ZIP, then complete the assessed scaffolds in `notebooks/project/` in order. See [setup instructions](docs/getting_started.md) for local Jupyter and Colab.
-4. Do not upload the separate learning package to your project repository. Complete the TODOs and reasoning prompts in the project notebooks with your own permitted dataset. The project notebooks intentionally do not contain a complete forecasting solution. You may combine or rename them if your final workflow remains clearly ordered and runnable.
-5. Record exact Python/package versions, data retrieval instructions and any additional steps needed to reproduce the final results. Test the final workflow from a fresh copy of your repository.
+1. Clone the repository:
+   ```sh
+   git clone https://github.com/Bunleang-Ea/Forecasting_Monthly_International_Tourist_Arrivals.git
+   cd Forecasting_Monthly_International_Tourist_Arrivals
+   ```
+2. Create and activate a virtual environment, then install dependencies from `requirements.txt`:
+   ```sh
+   python -m venv .venv
+   # Windows PowerShell:
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install -r requirements.txt
+   ```
+3. Launch Jupyter and run the assessed notebooks in `notebooks/project/` in numerical order:
+   ```sh
+   jupyter notebook
+   ```
+   - For **Checkpoint 1 (`A3.1`)**, run `notebooks/project/01_data_exploration.ipynb`. It reads `data/raw/InternationalTouristArrivalstoCambodia2018-2025.csv` and regenerates the training figures in `results/figures/`.
+4. See [docs/getting_started.md](docs/getting_started.md) and [docs/scaffold_workflow.md](docs/scaffold_workflow.md) for Colab instructions and checkpoint guardrails.
 
 ## Contributions
-See [team contributions](docs/team_contributions.md).
+See [team contributions](docs/team_contributions.md) and [project proposal](docs/project_proposal.md).
 
 ## References and AI use
-[Acknowledge data, external code, tutorials, tools and AI assistance; explain how outputs were verified.]
+- **Data source:** Ministry of Tourism of Cambodia, *Monthly Tourism Statistics Reports (2018–2025)*, [https://www.tourism.gov.kh](https://www.tourism.gov.kh).
+- **Methodological references:**
+  - Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.), OTexts: [https://otexts.com/fpp3/](https://otexts.com/fpp3/) & Python edition [https://otexts.com/fpppy/](https://otexts.com/fpppy/).
+  - Pandas Time Series Documentation: [https://pandas.pydata.org/docs/getting_started/intro_tutorials/09_timeseries.html](https://pandas.pydata.org/docs/getting_started/intro_tutorials/09_timeseries.html).
+  - Statsmodels Time Series Analysis (`tsa`) Documentation: [https://www.statsmodels.org/stable/tsa.html](https://www.statsmodels.org/stable/tsa.html).
+- **AI assistance acknowledgement:** AI coding/documentation assistance was used to help structure beginner-friendly EDA code and format Markdown documentation for Checkpoint 1 (`A3.1`). All timestamp parsing, missingness/duplicate checks, split boundaries, annual arrival totals, and plot interpretations were executed and verified directly against the raw CSV dataset by the team.
 
-## Topic registration — 11 December 2026
-Check the class registration list. Submit one preferred and one alternative topic, with category, source link, target, frequency, horizon and intended decision. Maximum two groups per category; no substantially identical dataset, target and objective combinations. First suitable proposal receives priority. Status: Pending / Approved / Revise. Target approval by 15 December. While waiting, inspect candidate data, reserve test dates and set up GitHub; do not finalize models until approval. If still pending at A3.1, submit your best candidate and flag its status. Registration adds no marks. Use the lecturer-announced channel.
+## Assessed project scaffolds
+| Notebook under `notebooks/project/` | Checkpoint | Status |
+|---|---|---|
+| `01_data_exploration.ipynb` | A3.1 (Due 16 Dec 2026) | Completed |
+| `02_data_preparation.ipynb` | A3.2 (Due 23 Dec 2026) | Upcoming |
+| `03_baseline_forecasting.ipynb` | A3.2 (Due 23 Dec 2026) | Upcoming |
+| `04_model_implementation.ipynb` | A3.2 (Due 23 Dec 2026) | Upcoming |
+| `05_model_evaluation.ipynb` | A3.3 (Due 30 Dec 2026) | Upcoming |
+| `06_final_forecast.ipynb` | A4.1 / A4.2 (Due 6 Jan 2027) | Upcoming |
 
-## Independent work schedule (M2)
-- 9–16 Dec: A3.1 — problem, data suitability, EDA, proposal and team roles.
-- 16–23 Dec: A3.2 — baseline and at least one previously learned model, preliminary comparison and team progress.
-- 23–30 Dec: A3.3 — validation, evaluation and interpretation.
-- 6 Jan: A4.1/A4.2 — final portfolio, team presentation and individual defence.
-
-### Separate learning materials (not assessed)
-The TSA301 Learning Materials ZIP contains worked data exploration and naive examples plus a guided exponential smoothing exercise. Keep that ZIP outside your project repository.
-
-### Assessed project scaffolds
-| Notebook under `notebooks/project/` | Checkpoint |
-|---|---|
-| `01_data_exploration.ipynb` | A3.1 |
-| `02_data_preparation.ipynb` | A3.2 |
-| `03_baseline_forecasting.ipynb` | A3.2 |
-| `04_model_implementation.ipynb` | A3.2 |
-| `05_model_evaluation.ipynb` | A3.3 |
-| `06_final_forecast.ipynb` | A4.1 / A4.2 |
-
-Complete your own implementation and explain every choice. The PDF v5 permits adapting the example notebook names and layout; this scaffold uses six project notebooks and a separate learning package instead of the four original notebook paths. No extra grading criteria apply. See [scaffold instructions](docs/scaffold_workflow.md).
-The examples use fictional data; they are not your project submission. Store your actual comparison table as `results/model_comparison.csv`, final future predictions as `results/forecasts.csv`, figures under `results/figures/`, and presentation slides as `docs/presentation.pdf`. ARIMA/SARIMA are not required for A3.2. Add methods later if appropriate. Keep test data untouched until final model selection. The submission channel and deadlines follow lecturer announcements.
-
-Full existing rubric descriptors: [docs/assessment_rubrics.md](docs/assessment_rubrics.md). Submit a repository link and dated commit/tag per checkpoint; grant lecturer access.
-
-## Assessment summary
-| Assessment | Mode | Course-grade weight | Deadline |
-|---|---|---:|---|
-| A3.1 — Problem and data suitability | Group | 5% | 16 Dec 2026 |
-| A3.2 — Baseline and models | Group | 5% | 23 Dec 2026 |
-| A3.3 — Validation and evaluation | Group | 5% | 30 Dec 2026 |
-| A4.1 — Final forecasting portfolio | Group | 20% | 6 Jan 2027 |
-| A4.2 — Individual defence | Individual | 10% | 6 Jan 2027 |
-| **Project-related total** | | **45%** | |
-
-The team presentation and GitHub repository are evidence within the existing assessment criteria, not separately weighted assessments. Deployment is optional and ungraded. The final written examination (15%) is separate; planned for 13 January 2027, subject to the official university timetable. No other course assessment is changed.
+Full rubric descriptors: [docs/assessment_rubrics.md](docs/assessment_rubrics.md) | Checkpoint checklist: [docs/checkpoint_checklist.md](docs/checkpoint_checklist.md).

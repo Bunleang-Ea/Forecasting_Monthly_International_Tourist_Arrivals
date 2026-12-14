@@ -7,11 +7,11 @@
 
 ## A3.1 — Due 16 Dec (5%)
 Work in `notebooks/project/01_data_exploration.ipynb`.
-- [ ] Real-world decision, target, units, frequency and forecast horizon
-- [ ] Data source, access/licence, date range, observation count, missing values, duplicate timestamps and gaps
-- [ ] Reserve final test dates before target-pattern exploration for model selection; use training data for modelling EDA
-- [ ] Initial time plot with labelled axes/units and interpretation; suitable dataset justification
-- [ ] GitHub README, proposal, team roles, contribution log and data documentation
+- [x] Real-world decision, target, units, frequency and forecast horizon
+- [x] Data source, access/licence, date range, observation count, missing values, duplicate timestamps and gaps
+- [x] Reserve final test dates before target-pattern exploration for model selection; use training data for modelling EDA
+- [x] Initial time plot with labelled axes/units and interpretation; suitable dataset justification
+- [x] GitHub README, proposal, team roles, contribution log and data documentation
 
 ## A3.2 — Due 23 Dec (5%)
 Complete project notebooks 02–04.
