@@ -1,21 +1,23 @@
 # A3.1 — Project proposal
 
 - **Group and team members:**
-  - **Group:** DSE Year 3 — M2 | Group `[Gxx — update group number]`
-  - **Members:**
-    - Bunleang Ea (`@Bunleang-Ea`) — Project Lead, Repository & Pipeline Setup, Data Exploration (`01_data_exploration.ipynb`)
-    - `[Member 2 Name]` (`@[github-username-2]`) — Data Quality Documentation, Preprocessing & Baseline Modelling (`02`–`03`)
-    - `[Member 3 Name]` (`@[github-username-3]`) — Additional Forecasting Models, Validation & Evaluation (`04`–`05`)
-    - `[Member 4 Name (if applicable)]` (`@[github-username-4]`) — Final Forecast Integration, Presentation & Documentation Review (`06`)
+  - **Group:** DSE Year 3 — M2 | Group G04 (5 members)
+  - **Members and roles:**
+    1. **Bunleang Ea** (`@Bunleang-Ea`) — **Project Lead & EDA Lead:** Repository management, release tagging, problem formulation, timestamp audit, and training-only exploratory visualizations (`01_data_exploration.ipynb`).
+    2. **Mon Makara** (`@MonMakara`) — **Data & Preprocessing Lead:** MEF DataEF dataset verification and documentation (`data/README.md`), deterministic date parsing, leakage-safe data preparation, and reusable chronological split workflow (`02_data_preparation.ipynb`).
+    3. **Heng Pengly** (`@PenglyHeng`) — **Baseline & Protocol Lead:** Forecast origin/horizon protocol specification ($h = 6$), Seasonal Naive ($m = 12$) baseline implementation, and baseline validation MAE/RMSE & plots (`03_baseline_forecasting.ipynb`).
+    4. **Heng Sengthay** (`@Thay32-Heng`) — **Statistical Modelling Lead:** Selection, justification, and implementation of taught forecasting models (Simple Exponential Smoothing / Holt-Winters Seasonal Exponential Smoothing) and validation forecast alignment (`04_model_implementation.ipynb`).
+    5. **Heng Hour** (`@hengXiaoHour`) — **Evaluation & Decision-Support Lead:** Fair validation comparison, residual/error diagnostics, frozen one-time held-out test evaluation (`05_model_evaluation.ipynb`), future 6-month forecast generation (`06_final_forecast.ipynb`), and final slide deck coordination (`docs/presentation.pdf`).
 
 - **Project title:** Forecasting Monthly International Tourist Arrivals to Cambodia
 
 - **Problem and intended decision-maker:**
-  - **Intended decision-makers:** Tourism policy planners at Cambodia's Ministry of Tourism, airport and airline schedule planners, hotel/hospitality managers, and tour operators.
+  - **Intended decision-makers:** Tourism policy planners in Cambodia, airport and airline schedule planners, hotel/hospitality managers, and tour operators.
   - **Real-world decision:** Allocating seasonal staffing, hotel room capacity, inbound transport/flight schedules, and tourism promotion budgets one half-year ahead of peak and off-peak travel periods.
 
 - **Why a forecast is useful:**
   - International tourism demand in Cambodia varies substantially across the year and requires months of operational lead time (hiring and training hospitality staff, scheduling seasonal flights, and launching regional marketing campaigns). Accurate 6-month ahead monthly arrival forecasts reduce costly overstaffing during monsoon off-peak months (`May–Sep`) and prevent capacity bottlenecks during the cool/dry peak tourist season (`Nov–Mar`).
+  - **What makes the forecast actionable:** Forecasts are actionable when delivered 6 months ahead in interpretable monthly person counts, reliably capturing seasonal turning points with transparent MAE/RMSE error bounds so decision-makers can use them as a quantitative planning input alongside advance flight schedules and hotel bookings (rather than as an exact guarantee).
 
 - **Target variable and units:**
   - `Number_of_tourists` — total monthly inbound international tourist arrivals to Cambodia, measured in **persons** (visitor arrivals per month).
@@ -27,12 +29,12 @@
   - **$h = 6$ months** (fixed multi-step forecast generating 1- to 6-month ahead monthly predictions from a single forecast origin). Six months corresponds to one operational half-year planning window in the tourism and hospitality sector.
 
 - **Dataset source, licence, time span, observation count:**
-  - **Source:** Ministry of Tourism of Cambodia — Tourism Statistics Department (*Monthly Tourism Statistics Reports*, [https://www.tourism.gov.kh](https://www.tourism.gov.kh)), stored locally in `data/raw/InternationalTouristArrivalstoCambodia2018-2025.csv` (accessed 14 December 2026).
-  - **Licence / permission:** Publicly released aggregate government statistics suitable for academic use; contains no personal or restricted data.
+  - **Source:** **DataEF** — Open Data Portal of the Ministry of Economy and Finance (MEF), Cambodia, dataset *International Tourist Arrivals to Cambodia 2018 - 2025* ([https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5](https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5)), stored locally in `data/raw/InternationalTouristArrivalstoCambodia2018-2025.csv` (accessed 14 December 2026).
+  - **Licence / permission:** Open public dataset on the MEF DataEF portal suitable for academic and research use; contains no personal or restricted data.
   - **Time span & count:** `2018-01` to `2025-10` — `94` consecutive monthly observations (~7.8 years).
 
 - **Data quality checks and initial plot(s):**
-  - **Audit checks performed (before target exploration):** Verified strict chronological ordering (`2018-01` to `2025-10`), `0` duplicate timestamps, `0` missing calendar months against a full `MS` grid, `0` missing/null values, and `0` negative counts. Annual sums match official Ministry of Tourism annual totals exactly.
+  - **Audit checks performed (before target exploration):** Verified strict chronological ordering (`2018-01` to `2025-10`), `0` duplicate timestamps, `0` missing calendar months against a full `MS` grid, `0` missing/null values, and `0` negative counts.
   - **Initial plots generated on training data only (`2018-01` to `2024-10`, `82` months):**
     1. `results/figures/01_train_time_plot.png` — Labelled monthly training time series plot showing pre-pandemic arrivals, the 2020–2021 COVID-19 collapse, and 2022–2024 recovery.
     2. `results/figures/01_train_seasonal_plot.png` — Seasonal profile across months (`Jan`–`Dec`) demonstrating recurring peak arrivals in `Nov–Mar` and troughs in `May–Sep`.
@@ -49,11 +51,12 @@
   - **Potential later extension (`A3.3`):** **SARIMA ($m = 12$)** and a validation-only comparison of full training history (`2018–2024`) versus post-reopening training history (`2022–2024`) before freezing model selection.
 
 - **Team roles and next steps:**
+  - **Collaboration & peer-review rule:** Each member leads their assigned notebook(s) while a second teammate reviews every pull request/commit for timestamp alignment and data-leakage compliance so all 5 members can explain and modify the entire pipeline during `A4.2`.
   - **Shared milestones:**
-    - **A3.1 (Due 16 Dec 2026):** Finalize problem definition, verify dataset suitability, lock chronological train/validation/test split, complete `01_data_exploration.ipynb`, proposal, and README.
-    - **A3.2 (Due 23 Dec 2026):** Complete `02_data_preparation.ipynb`, implement Seasonal Naive baseline (`03_baseline_forecasting.ipynb`) and Exponential Smoothing model (`04_model_implementation.ipynb`), and compare validation MAE/RMSE.
-    - **A3.3 (Due 30 Dec 2026):** Complete `05_model_evaluation.ipynb`, verify fair validation alignment, freeze final model choice in a tagged commit, and run one-time held-out test evaluation.
-    - **A4.1 / A4.2 (Due 6 Jan 2027):** Complete `06_final_forecast.ipynb` (`2025-11` to `2026-04` future forecast), finalize `results/` CSVs and figures, prepare `docs/presentation.pdf`, and rehearse individual defence.
+    - **A3.1 (Due 16 Dec 2026):** Bunleang Ea leads `01_data_exploration.ipynb`; Mon Makara documents `data/README.md`; Heng Pengly, Heng Sengthay, and Heng Hour co-author `docs/project_proposal.md`, forecast protocol/horizon rationale, risk analysis, and `README.md`.
+    - **A3.2 (Due 23 Dec 2026):** Mon Makara completes `02_data_preparation.ipynb`; Heng Pengly implements Seasonal Naive baseline (`03_baseline_forecasting.ipynb`); Heng Sengthay implements Exponential Smoothing (`04_model_implementation.ipynb`); Bunleang Ea & Heng Hour review validation MAE/RMSE consistency.
+    - **A3.3 (Due 30 Dec 2026):** Heng Hour leads `05_model_evaluation.ipynb` with Heng Pengly & Heng Sengthay verifying fair alignment; team freezes final model choice in a tagged commit before running one-time held-out test evaluation.
+    - **A4.1 / A4.2 (Due 6 Jan 2027):** Heng Hour & Bunleang Ea finalize `06_final_forecast.ipynb` (`2025-11` to `2026-04` future forecast) and `results/` outputs; all 5 members co-prepare `docs/presentation.pdf` and rehearse for individual defence.
 
 - **Repository URL:**
   - [https://github.com/Bunleang-Ea/Forecasting_Monthly_International_Tourist_Arrivals](https://github.com/Bunleang-Ea/Forecasting_Monthly_International_Tourist_Arrivals)
@@ -62,7 +65,7 @@
 
 ## Topic registration (11 Dec)
 - **Preferred topic and category:** Forecasting Monthly International Tourist Arrivals to Cambodia (*Tourism and hospitality*)
-- **Preferred dataset link:** Ministry of Tourism of Cambodia — Tourism Statistics Portal ([https://www.tourism.gov.kh](https://www.tourism.gov.kh)) / `data/raw/InternationalTouristArrivalstoCambodia2018-2025.csv`
+- **Preferred dataset link:** MEF DataEF Open Data Portal — *International Tourist Arrivals to Cambodia 2018 - 2025* ([https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5](https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5)) / `data/raw/InternationalTouristArrivalstoCambodia2018-2025.csv`
 - **Alternative topic, category and dataset link:** `[Update if registered, e.g., Monthly Global Rice Price Forecasting — Agricultural markets — World Bank Pink Sheet]`
 - **Target / frequency / horizon / intended decision for each:**
   - *Preferred:* Monthly international tourist arrivals (`persons`) / Monthly (`MS`) / $h = 6$ months / Half-year staffing, flight capacity, accommodation, and promotion planning.

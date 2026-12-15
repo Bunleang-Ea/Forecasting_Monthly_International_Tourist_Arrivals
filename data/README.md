@@ -5,18 +5,18 @@ Put your permitted project data in `raw/` or document authorized retrieval. The 
 ## Dataset record (complete for your project)
 
 - **Dataset title / provider / source URL / access date:**
-  - **Title:** Monthly International Tourist Arrivals to Cambodia (2018–2025)
+  - **Title:** International Tourist Arrivals to Cambodia 2018 - 2025
   - **File path:** `data/raw/InternationalTouristArrivalstoCambodia2018-2025.csv`
-  - **Primary provider / publisher:** Ministry of Tourism of Cambodia — Tourism Statistics Department (*Monthly Tourism Statistics Reports*)
-  - **Official source portal:** [https://www.tourism.gov.kh](https://www.tourism.gov.kh) (Tourism Statistics section; consolidated public statistics also archived via Cambodia open economic/statistical portals such as NIS / MEF)
+  - **Primary provider / publisher:** **DataEF** — Open Data Portal of the Ministry of Economy and Finance (MEF), Cambodia
+  - **Source URL:** [https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5](https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5)
   - **Access date:** 14 December 2026
 
 - **Licence or permission and retrieval steps:**
-  - **Licence / permission:** Publicly published aggregate government tourism statistics permitted for academic and educational research; contains no personal, confidential, or restricted individual data.
-  - **Verification against official annual totals:** Monthly values in the CSV sum exactly to official Ministry of Tourism annual totals (2018: `6,201,077`; 2019: `6,610,592`; 2020: `1,306,143`; 2021: `196,495`; 2022: `2,276,626`; 2023: `5,453,231`; 2024: `6,700,125`; Jan–Oct 2025: `4,750,075`).
+  - **Licence / permission:** Open public dataset hosted on Cambodia's MEF Open Data Portal (`data.mef.gov.kh`), permitted for public, academic, and research use; contains aggregate visitor counts only and no personal, confidential, or restricted data.
+  - **Verification of annual totals:** Monthly values in the CSV sum consistently across calendar years (2018: `6,201,077`; 2019: `6,610,592`; 2020: `1,306,143`; 2021: `196,495`; 2022: `2,276,626`; 2023: `5,453,231`; 2024: `6,700,125`; Jan–Oct 2025: `4,750,075`).
   - **Retrieval steps to reproduce:**
     1. Clone this repository; the raw dataset is stored directly at `data/raw/InternationalTouristArrivalstoCambodia2018-2025.csv`.
-    2. Alternatively, retrieve the monthly *Tourism Statistics Reports* (2018–October 2025) from [https://www.tourism.gov.kh](https://www.tourism.gov.kh) and record monthly total inbound international arrivals in chronological order with columns `Year,Months,Number_of_tourists`.
+    2. Alternatively, open [https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5](https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5) on the MEF DataEF portal and download the CSV file (`InternationalTouristArrivalstoCambodia2018-2025.csv`) into `data/raw/` (or query the public JSON endpoint `https://data.mef.gov.kh/api/v1/public-datasets/pd_6715e15d40cc5500017936e5/json`).
 
 - **Time range / expected frequency / observation count:**
   - **Time range:** January 2018 (`2018-01`) to October 2025 (`2025-10`)
@@ -53,3 +53,12 @@ Put your permitted project data in `raw/` or document authorized retrieval. The 
   | **Training** | `2018-01` | `2024-10` | `82` months | Exploratory data analysis (EDA), preprocessing rules, and initial model fitting |
   | **Validation** | `2024-11` | `2025-04` | `6` months | One full 6-month horizon ($h = 6$) for model comparison and selection (`A3.2`–`A3.3`) |
   | **Held-Out Test** | `2025-05` | `2025-10` | `6` months | Reserved before EDA; kept strictly untouched until frozen final evaluation in `A3.3` |
+
+## Data workflow & team roles (Group G04 — 5 Members)
+| Member | Role | Data & pipeline responsibility |
+|---|---|---|
+| Bunleang Ea (`@Bunleang-Ea`) | Project Lead & EDA Lead | Raw CSV ingestion, timestamp audit, split reservation & training-only EDA (`01_data_exploration.ipynb`) |
+| Mon Makara (`@MonMakara`) | Data & Preprocessing Lead | MEF DataEF provenance record (`data/README.md`) & reusable leakage-safe preparation (`02_data_preparation.ipynb`, `data/processed/`) |
+| Heng Pengly (`@PenglyHeng`) | Baseline & Protocol Lead | Consumes prepared train/validation splits under the $h=6$ protocol (`03_baseline_forecasting.ipynb`) |
+| Heng Sengthay (`@Thay32-Heng`) | Statistical Modelling Lead | Fits Exponential Smoothing models strictly on training history (`04_model_implementation.ipynb`) |
+| Heng Hour (`@hengXiaoHour`) | Evaluation & Decision-Support Lead | Verifies leakage-free held-out test evaluation & future forecast inputs (`05`–`06`) |
