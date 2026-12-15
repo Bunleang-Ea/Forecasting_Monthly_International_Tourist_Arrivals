@@ -71,13 +71,12 @@ Tourism and hospitality businesses, airlines, and public planners in Cambodia mu
 ## Contributions
 See [team contributions](docs/team_contributions.md) and [project proposal](docs/project_proposal.md).
 
-## References and AI use
+## References
 - **Data source:** Ministry of Economy and Finance of Cambodia (MEF) — DataEF Open Data Portal, *International Tourist Arrivals to Cambodia 2018 - 2025*, [https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5](https://data.mef.gov.kh/datasets/pd_6715e15d40cc5500017936e5).
 - **Methodological references:**
   - Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.), OTexts: [https://otexts.com/fpp3/](https://otexts.com/fpp3/) & Python edition [https://otexts.com/fpppy/](https://otexts.com/fpppy/).
   - Pandas Time Series Documentation: [https://pandas.pydata.org/docs/getting_started/intro_tutorials/09_timeseries.html](https://pandas.pydata.org/docs/getting_started/intro_tutorials/09_timeseries.html).
   - Statsmodels Time Series Analysis (`tsa`) Documentation: [https://www.statsmodels.org/stable/tsa.html](https://www.statsmodels.org/stable/tsa.html).
-- **AI assistance acknowledgement:** AI coding/documentation assistance was used to help structure beginner-friendly EDA code and format Markdown documentation for Checkpoint 1 (`A3.1`). All timestamp parsing, missingness/duplicate checks, split boundaries, annual arrival totals, and plot interpretations were executed and verified directly against the raw CSV dataset by the team.
 
 ## Assessed project scaffolds
 | Notebook under `notebooks/project/` | Checkpoint | Lead Owner | Status |

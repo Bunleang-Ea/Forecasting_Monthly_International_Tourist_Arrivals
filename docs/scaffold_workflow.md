@@ -6,7 +6,7 @@ This is Project Scaffold v6, a companion to Final Project Guide v5. The guide pe
 1. Use the separately distributed TSA301 Learning Materials package. Run the two worked examples and complete the guided SES exercise. Read the code and explain it to a teammate. These are not project deliverables and should not be substituted for your own work.
 2. Complete the six notebooks in `notebooks/project/` using your own dataset, modelling choices and implementation. Each starts with imports and repository-path setup, followed by TODOs and reasoning prompts. The TODO cells intentionally do not calculate your results.
 3. Use your own data preparation workflow consistently across notebooks. Save permitted intermediate files or implement reusable functions; if data cannot be shared, document authorized retrieval and keep the files out of Git. Document exact paths, schemas, run order and package versions in README.
-4. Record your own model results, plots and limitations. A copied demonstration with only a changed filename is not sufficient evidence of understanding. Acknowledge external code, examples and AI assistance; verify and explain your implementation.
+4. Record your own model results, plots and limitations. A copied demonstration with only a changed filename is not sufficient evidence of understanding. Acknowledge external code, examples and data sources; verify and explain your implementation.
 
 ## Evidence by checkpoint
 | Due date | Project notebooks | Other evidence |

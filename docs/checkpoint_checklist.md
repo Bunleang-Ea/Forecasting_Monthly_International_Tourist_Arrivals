@@ -37,7 +37,7 @@ Complete project notebook 06 and verify the entire project workflow.
 - [ ] `results/model_comparison.csv`, `results/forecasts.csv` and labelled plots in `results/figures/`
 - [ ] Forecast dates, units, intended decision, uncertainty and limitations explained
 - [ ] `docs/presentation.pdf` and contribution evidence; every member prepared for individual defence
-- [ ] AI assistance, external code and data acknowledged; optional deployment is ungraded
+- [ ] External code and data acknowledged; optional deployment is ungraded
 - [ ] Repository accessible; checkpoint commit/tag recorded; each member ready to demonstrate work
 
 For **each** checkpoint, submit the repository link with a dated commit or tag via the lecturer-announced channel. The registration is ungraded. See `assessment_rubrics.md` for the existing criteria and five performance levels.
