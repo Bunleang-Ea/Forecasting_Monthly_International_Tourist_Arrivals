@@ -40,8 +40,10 @@ Validation and held-out test metrics will be recorded in Checkpoints `A3.2` and 
 
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
 |---|---:|---:|---:|---:|
-| Seasonal Naive baseline ($m=12$) | Pending A3.2 | Pending A3.2 | Pending A3.3 | Pending A3.3 |
-| Exponential Smoothing | Pending A3.2 | Pending A3.2 | Pending A3.3 | Pending A3.3 |
+| Naive | 50,254.67 | 65,667.19 | Pending A3.3 | Pending A3.3 |
+| Seasonal Naive baseline ($m=12$) | 100,995.00 | 121,179.17 | Pending A3.3 | Pending A3.3 |
+| `ARIMA(1,1,0)` | 43,897.63 | 52,755.11 | Pending A3.3 | Pending A3.3 |
+| `SARIMA(1,0,0)(0,1,0,12)` | 63,429.59 | 74,384.31 | Pending A3.3 | Pending A3.3 |
 
 ## Final forecast and decision support
 Future 6-month forecasts for `2025-11` to `2026-04` and decision-support analysis will be completed in `06_final_forecast.ipynb` (`A4.1`).
@@ -69,9 +71,9 @@ Future 6-month forecasts for `2025-11` to `2026-04` and decision-support analysi
 | Notebook | Checkpoint | Owner | Status |
 |---|---|---|---|
 | `notebooks/project/01_data_exploration.ipynb` | A3.1 | Bunleang Ea (`@Bunleang-Ea`) | Completed |
-| `notebooks/project/02_data_preparation.ipynb` | A3.2 | Mon Makara (`@MonMakara`) | Upcoming |
-| `notebooks/project/03_baseline_forecasting.ipynb` | A3.2 | Heng Pengly (`@PenglyHeng`) | Upcoming |
-| `notebooks/project/04_model_implementation.ipynb` | A3.2 | Heng Sengthay (`@Thay32-Heng`) | Upcoming |
+| `notebooks/project/02_data_preparation.ipynb` | A3.2 | Mon Makara (`@MonMakara`) | Completed |
+| `notebooks/project/03_baseline_forecasting.ipynb` | A3.2 | Heng Pengly (`@PenglyHeng`) | Completed |
+| `notebooks/project/04_model_implementation.ipynb` | A3.2 | Heng Sengthay (`@Thay32-Heng`) | Completed |
 | `notebooks/project/05_model_evaluation.ipynb` | A3.3 | Heng Hour (`@hengXiaoHour`) | Upcoming |
 | `notebooks/project/06_final_forecast.ipynb` | A4.1 / A4.2 | Heng Hour (`@hengXiaoHour`) & Team | Upcoming |
 

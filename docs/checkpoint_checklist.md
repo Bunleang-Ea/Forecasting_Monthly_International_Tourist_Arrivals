@@ -15,11 +15,11 @@ Work in `notebooks/project/01_data_exploration.ipynb`.
 
 ## A3.2 — Due 23 Dec (5%)
 Complete project notebooks 02–04.
-- [ ] Chronological train/validation/test split with dates; test kept untouched
-- [ ] Naive or seasonal naive baseline appropriate to horizon
-- [ ] At least one additional previously learned model (e.g. SES, AR or MA), justified
-- [ ] Comparable preliminary validation predictions, MAE/RMSE and plot
-- [ ] Runnable notebook and dependency information; meaningful commits and contribution log
+- [x] Chronological train/validation/test split with dates; test kept untouched
+- [x] Naive or seasonal naive baseline appropriate to horizon
+- [x] At least one additional previously learned model (e.g. SES, AR or MA), justified
+- [x] Comparable preliminary validation predictions, MAE/RMSE and plot
+- [x] Runnable notebook and dependency information; meaningful commits and contribution log
 
 Submit the repository link via the lecturer-announced channel; grant lecturer access. Advanced models are not required at this stage.
 

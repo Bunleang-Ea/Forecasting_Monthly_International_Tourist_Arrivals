@@ -4,4 +4,6 @@ __pycache__/
 .env
 .env.*
 *.pyc
+TSA301_M2_Forecasting_Demo.ipynb
+TSA301_M2_Forecasting_G04.ipynb
 # Add private or restricted data paths here BEFORE adding files to Git.
