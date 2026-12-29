@@ -1,9 +1,9 @@
 # Independent project checkpoints
 ## Registration — Due 11 Dec (ungraded)
-- [ ] Preferred and alternative topics, sources and categories registered; no duplicate
-- [ ] Category limit checked (maximum two groups); substantially identical dataset/target/objective combinations excluded
-- [ ] Status recorded; first suitable proposal gets priority; target approval 15 Dec
-- [ ] Preliminary data checks and setup may continue while pending; do not finalize topic or model until approved; flag pending status in A3.1
+- [x] Preferred and alternative topics, sources and categories registered; no duplicate
+- [x] Category limit checked (maximum two groups); substantially identical dataset/target/objective combinations excluded
+- [x] Status recorded; first suitable proposal gets priority; target approval 15 Dec
+- [x] Preliminary data checks and setup may continue while pending; do not finalize topic or model until approved; flag pending status in A3.1
 
 ## A3.1 — Due 16 Dec (5%)
 Work in `notebooks/project/01_data_exploration.ipynb`.
