@@ -32,11 +32,11 @@ Tourism businesses, airlines, hotels, and public planners in Cambodia need sever
   - **Test set (`2025-05` to `2025-10`, 6 months):** Reserved before EDA and kept untouched until final evaluation in `A3.3`.
 - **Exploratory findings (`A3.1`):** Training plots ([01_train_time_plot.png](results/figures/01_train_time_plot.png), [01_train_seasonal_plot.png](results/figures/01_train_seasonal_plot.png), [01_train_acf_plot.png](results/figures/01_train_acf_plot.png)) show a 12-month seasonal pattern (`Nov-Mar` peak, `May-Sep` low season), strong short-lag autocorrelation, non-stationarity (`ADF = -2.5762`, `p = 0.0980`), and the `2020-2021` pandemic drop and recovery.
 - **Candidate models (`A3.2`-`A3.3`):**
-  - **Baseline:** Seasonal Naive ($m = 12$) matched to the 6-month forecast horizon.
-  - **Additional models:** Simple Exponential Smoothing (SES) and Holt-Winters Exponential Smoothing, with SARIMA ($m = 12$) considered after upcoming lectures if supported by validation performance.
+  - **Baselines:** Seasonal Naive ($m = 12$) and Naive matched to the 6-month forecast horizon (`03_baseline_forecasting.ipynb`).
+  - **Additional models (`04_model_implementation.ipynb`):** `ARIMA(1,1,0)`, `SARIMA(1,0,0)(0,1,0,12)`, and `Holt-Winters Additive (m=12)`, evaluated on both the full training window (`2018-01`–`2024-10`) and a post-COVID recovery window (`2022-01`–`2024-10`) to account for the `2020-2021` disruption.
 
 ## Results
-Validation and held-out test metrics will be recorded in Checkpoints `A3.2` and `A3.3`.
+Preliminary validation metrics (`2024-11` to `2025-04`, $h = 6$) from Checkpoint `A3.2` are recorded below. Held-out test evaluation (`2025-05` to `2025-10`) remains reserved for Checkpoint `A3.3`.
 
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
 |---|---:|---:|---:|---:|
@@ -88,3 +88,4 @@ See [docs/team_contributions.md](docs/team_contributions.md) and [docs/project_p
 - Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.), [https://otexts.com/fpp3/](https://otexts.com/fpp3/) and Python edition [https://otexts.com/fpppy/](https://otexts.com/fpppy/).
 - Pandas Time Series User Guide: [https://pandas.pydata.org/docs/getting_started/intro_tutorials/09_timeseries.html](https://pandas.pydata.org/docs/getting_started/intro_tutorials/09_timeseries.html).
 - Statsmodels Time Series Analysis (`tsa`) Documentation: [https://www.statsmodels.org/stable/tsa.html](https://www.statsmodels.org/stable/tsa.html).
+- **AI assistance:** Coding assistance was used for notebook structuring, boilerplate simplification, and documentation formatting; all data checks, model outputs, and interpretations were verified by Group G04.
