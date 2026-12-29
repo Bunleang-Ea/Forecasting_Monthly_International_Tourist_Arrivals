@@ -40,10 +40,13 @@ Validation and held-out test metrics will be recorded in Checkpoints `A3.2` and 
 
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
 |---|---:|---:|---:|---:|
-| Naive | 50,254.67 | 65,667.19 | Pending A3.3 | Pending A3.3 |
 | Seasonal Naive baseline ($m=12$) | 100,995.00 | 121,179.17 | Pending A3.3 | Pending A3.3 |
-| `ARIMA(1,1,0)` | 43,897.63 | 52,755.11 | Pending A3.3 | Pending A3.3 |
-| `SARIMA(1,0,0)(0,1,0,12)` | 63,429.59 | 74,384.31 | Pending A3.3 | Pending A3.3 |
+| Naive | 50,254.67 | 65,667.19 | Pending A3.3 | Pending A3.3 |
+| `ARIMA(1,1,0)` (`Full 2018+`) | 43,897.63 | 52,755.11 | Pending A3.3 | Pending A3.3 |
+| `SARIMA(1,0,0)(0,1,0,12)` (`Full 2018+`) | 63,429.59 | 74,384.31 | Pending A3.3 | Pending A3.3 |
+| `SARIMA(1,0,0)(0,1,0,12)` (`Post-COVID 2022+`) | 59,589.95 | 75,187.52 | Pending A3.3 | Pending A3.3 |
+| `Holt-Winters Additive (m=12)` (`Full 2018+`) | 34,052.03 | 42,193.48 | Pending A3.3 | Pending A3.3 |
+| `Holt-Winters Additive (m=12)` (`Post-COVID 2022+`) | 60,861.14 | 67,748.53 | Pending A3.3 | Pending A3.3 |
 
 ## Final forecast and decision support
 Future 6-month forecasts for `2025-11` to `2026-04` and decision-support analysis will be completed in `06_final_forecast.ipynb` (`A4.1`).
