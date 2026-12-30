@@ -6,6 +6,7 @@ This folder stores generated plots, validation/test comparison metrics, and fina
 - `figures/01_train_time_plot.png`: Monthly international tourist arrivals on the training set (`2018-01` to `2024-10`).
 - `figures/01_train_seasonal_plot.png`: Monthly seasonal profile by year and average monthly pattern on the training set.
 - `figures/01_train_acf_plot.png`: 24-lag sample autocorrelation (ACF) plot of training tourist arrivals.
+- `figures/01_full_series_overview.png`: Full 94-month time series (`2018-01` to `2025-10`) showing Train, Validation, and Test partitions.
 <<<<<<< HEAD
 - `figures/02_train_differencing.png`: Regular (lag 1) vs. seasonal (lag 12) differencing on the training set.
 - `figures/03_baseline_validation.png`: Baseline forecasts (`Naive` and `Seasonal Naive, m=12`) vs. validation actuals (`2024-11` to `2025-04`).
