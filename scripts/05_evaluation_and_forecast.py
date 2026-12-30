@@ -1,19 +1,22 @@
 """
 Role 5: Evaluation & Decision-Support Lead — Heng Hour (@hengXiaoHour)
-Evaluates the frozen Holt-Winters Additive (m=12) model once on the held-out test set
-(2025-05 to 2025-10), then produces the final 6-month future forecast (2025-11 to 2026-04).
+What I do: Evaluate the frozen model once on the held-out test set, then forecast the next 6 future months.
 """
 
 import numpy as np
 import pandas as pd
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
-# 1. Load full raw data
+# Block 1: Load and sort the full raw dataset
+# What: Read all 94 months (2018-01 to 2025-10) in chronological order.
+# Why: We need Train+Val (88m) for test evaluation, and all 94m for the final future forecast.
 df = pd.read_csv("data/raw/InternationalTouristArrivalstoCambodia2018-2025.csv")
 df["Date"] = pd.to_datetime(df["Year"].astype(str) + "-" + df["Months"], format="%Y-%b")
 df = df.sort_values("Date").reset_index(drop=True)
 
-# 2. Held-out Test Evaluation (Train+Val = 2018-01 to 2025-04 -> Test = 2025-05 to 2025-10)
+# Block 2: One-time held-out test evaluation
+# What: Fit the frozen Holt-Winters model on Train+Val (up to 2025-04) and test on 2025-05 to 2025-10.
+# Why: Testing once on unseen data checks real-world generalization without cheating or re-tuning.
 train_val_y = df[df["Date"] <= "2025-04-01"]["Number_of_tourists"].to_numpy(dtype=float)
 test_y = df[df["Date"] >= "2025-05-01"]["Number_of_tourists"].to_numpy(dtype=float)
 h = len(test_y)
@@ -26,7 +29,9 @@ for name, pred in [("Test Seasonal Naive (m=12)", snaive_test), ("Test Holt-Wint
     rmse = np.sqrt(np.mean((test_y - pred) ** 2))
     print(f"{name:28s} | MAE = {mae:10,.2f} | RMSE = {rmse:10,.2f}")
 
-# 3. Final 6-month future forecast using all 94 months (2025-11 to 2026-04)
+# Block 3: Generate the final 6-month future forecast (2025-11 to 2026-04)
+# What: Refit the same frozen Holt-Winters procedure on all 94 months and forecast 6 months ahead.
+# Why: Using all available history up to 2025-10 gives tourism planners the most up-to-date 6-month forecast.
 all_y = df["Number_of_tourists"].to_numpy(dtype=float)
 final_fit = ExponentialSmoothing(all_y, trend="add", seasonal="add", seasonal_periods=12).fit(optimized=True)
 future_pred = final_fit.forecast(6)
