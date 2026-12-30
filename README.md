@@ -36,20 +36,20 @@ Tourism businesses, airlines, hotels, and public planners in Cambodia need sever
   - **Additional models (`04_model_implementation.ipynb`):** `ARIMA(1,1,0)`, `SARIMA(1,0,0)(0,1,0,12)`, and `Holt-Winters Additive (m=12)`, evaluated on both the full training window (`2018-01`–`2024-10`) and a post-COVID recovery window (`2022-01`–`2024-10`) to account for the `2020-2021` disruption.
 
 ## Results
-Preliminary validation metrics (`2024-11` to `2025-04`, $h = 6$) from Checkpoint `A3.2` are recorded below. Held-out test evaluation (`2025-05` to `2025-10`) remains reserved for Checkpoint `A3.3`.
+Validation (`2024-11` to `2025-04`, $h = 6$) and one-time held-out test (`2025-05` to `2025-10`, $h = 6$) metrics are recorded in [results/model_comparison.csv](results/model_comparison.csv) and summarized below:
 
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
 |---|---:|---:|---:|---:|
-| Seasonal Naive baseline ($m=12$) | 100,995.00 | 121,179.17 | Pending A3.3 | Pending A3.3 |
-| Naive | 50,254.67 | 65,667.19 | Pending A3.3 | Pending A3.3 |
-| `ARIMA(1,1,0)` (`Full 2018+`) | 43,897.63 | 52,755.11 | Pending A3.3 | Pending A3.3 |
-| `SARIMA(1,0,0)(0,1,0,12)` (`Full 2018+`) | 63,429.59 | 74,384.31 | Pending A3.3 | Pending A3.3 |
-| `SARIMA(1,0,0)(0,1,0,12)` (`Post-COVID 2022+`) | 59,589.95 | 75,187.52 | Pending A3.3 | Pending A3.3 |
-| `Holt-Winters Additive (m=12)` (`Full 2018+`) | 34,052.03 | 42,193.48 | Pending A3.3 | Pending A3.3 |
-| `Holt-Winters Additive (m=12)` (`Post-COVID 2022+`) | 60,861.14 | 67,748.53 | Pending A3.3 | Pending A3.3 |
+| Seasonal Naive baseline ($m=12$) | 100,995.00 | 121,179.17 | 159,578.50 | 174,787.40 |
+| Naive | 50,254.67 | 65,667.19 | — | — |
+| `ARIMA(1,1,0)` (`Full 2018+`) | 43,897.63 | 52,755.11 | — | — |
+| `SARIMA(1,0,0)(0,1,0,12)` (`Full 2018+`) | 63,429.59 | 74,384.31 | — | — |
+| `SARIMA(1,0,0)(0,1,0,12)` (`Post-COVID 2022+`) | 59,589.95 | 75,187.52 | — | — |
+| `Holt-Winters Additive (m=12)` (`Full 2018+`) | 34,052.03 | 42,193.48 | 188,777.80 | 210,006.59 |
+| `Holt-Winters Additive (m=12)` (`Post-COVID 2022+`) | 60,861.14 | 67,748.53 | — | — |
 
 ## Final forecast and decision support
-Future 6-month forecasts for `2025-11` to `2026-04` and decision-support analysis will be completed in `06_final_forecast.ipynb` (`A4.1`).
+Future 6-month forecasts for `2025-11` to `2026-04` (with 80% and 95% prediction intervals) are saved in [results/forecasts.csv](results/forecasts.csv) and plotted in [06_final_forecast.png](results/figures/06_final_forecast.png). Simple role-based Python scripts and explanations for each team member are available in [scripts/](scripts/README.md).
 
 ## Repository setup and reproduction
 1. Clone the repository:
@@ -77,8 +77,8 @@ Future 6-month forecasts for `2025-11` to `2026-04` and decision-support analysi
 | `notebooks/project/02_data_preparation.ipynb` | A3.2 | Mon Makara (`@MonMakara`) | Completed |
 | `notebooks/project/03_baseline_forecasting.ipynb` | A3.2 | Heng Pengly (`@PenglyHeng`) | Completed |
 | `notebooks/project/04_model_implementation.ipynb` | A3.2 | Heng Sengthay (`@Thay32-Heng`) | Completed |
-| `notebooks/project/05_model_evaluation.ipynb` | A3.3 | Heng Hour (`@hengXiaoHour`) | Upcoming |
-| `notebooks/project/06_final_forecast.ipynb` | A4.1 / A4.2 | Heng Hour (`@hengXiaoHour`) & Team | Upcoming |
+| `notebooks/project/05_model_evaluation.ipynb` | A3.3 | Heng Hour (`@hengXiaoHour`) | Completed |
+| `notebooks/project/06_final_forecast.ipynb` | A4.1 / A4.2 | Heng Hour (`@hengXiaoHour`) & Team | Completed |
 
 ## Contributions
 See [docs/team_contributions.md](docs/team_contributions.md) and [docs/project_proposal.md](docs/project_proposal.md).

@@ -6,8 +6,15 @@ This folder stores generated plots, validation/test comparison metrics, and fina
 - `figures/01_train_time_plot.png`: Monthly international tourist arrivals on the training set (`2018-01` to `2024-10`).
 - `figures/01_train_seasonal_plot.png`: Monthly seasonal profile by year and average monthly pattern on the training set.
 - `figures/01_train_acf_plot.png`: 24-lag sample autocorrelation (ACF) plot of training tourist arrivals.
-- `model_comparison.csv` *(added in A3.3)*: Validation and held-out test MAE/RMSE across candidate models under the same 6-month forecast protocol.
-- `forecasts.csv` *(added in A4.1)*: Future 6-month tourist arrival forecasts (`2025-11` to `2026-04`) with units in persons.
+- `figures/02_train_differencing.png`: Regular (lag 1) vs. seasonal (lag 12) differencing on the training set.
+- `figures/03_baseline_validation.png`: Baseline forecasts (`Naive` and `Seasonal Naive, m=12`) vs. validation actuals (`2024-11` to `2025-04`).
+- `figures/04_model_validation.png`: Validation comparison across baselines, `ARIMA(1,1,0)`, `SARIMA(1,0,0)(0,1,0,12)`, and `Holt-Winters Additive (m=12)`.
+- `figures/05_validation_errors.png`: Monthly validation errors (`Actual - Forecast`) for `Seasonal Naive` vs. `Holt-Winters Additive`.
+- `figures/05_test_evaluation.png`: Held-out test evaluation (`2025-05` to `2025-10`) for `Seasonal Naive (m=12)` vs. frozen `Holt-Winters Additive (m=12)`.
+- `figures/05_residual_diagnostics.png`: In-sample residuals of the `Holt-Winters Additive (m=12)` model (`2018-01` to `2025-04`).
+- `figures/06_final_forecast.png`: Final 6-month future forecast (`2025-11` to `2026-04`) with 80% and 95% prediction intervals.
+- `model_comparison.csv`: Validation and held-out test MAE/RMSE across candidate models under the same 6-month forecast protocol.
+- `forecasts.csv`: Future 6-month tourist arrival forecasts (`2025-11` to `2026-04`) with 80%/95% intervals and units in persons.
 
 ## Team ownership (Group G04)
 | Member | Role | Assigned outputs |

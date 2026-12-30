@@ -25,19 +25,19 @@ Submit the repository link via the lecturer-announced channel; grant lecturer ac
 
 ## A3.3 — Due 30 Dec (5%)
 Complete project notebook 05.
-- [ ] Forecast origins, horizon, timestamp alignment and observation availability documented consistently for all models
-- [ ] Preprocessing and model selection use training/validation only; no test-based tuning
-- [ ] Freeze model selection and evaluation protocol before held-out test evaluation; report final test results without repeatedly tuning on them
-- [ ] MAE and RMSE, comparison table, plots, residual/error checks as appropriate, limitations and decision-use interpretation
-- [ ] Update team contributions and record checkpoint commit/tag
+- [x] Forecast origins, horizon, timestamp alignment and observation availability documented consistently for all models
+- [x] Preprocessing and model selection use training/validation only; no test-based tuning
+- [x] Freeze model selection and evaluation protocol before held-out test evaluation; report final test results without repeatedly tuning on them
+- [x] MAE and RMSE, comparison table, plots, residual/error checks as appropriate, limitations and decision-use interpretation
+- [x] Update team contributions and record checkpoint commit/tag
 
 ## A4.1 / A4.2 — Due 6 Jan 2027 (20% + 10%)
 Complete project notebook 06 and verify the entire project workflow.
-- [ ] Complete README, data provenance/retrieval, notebooks, dependency versions and run order
-- [ ] `results/model_comparison.csv`, `results/forecasts.csv` and labelled plots in `results/figures/`
-- [ ] Forecast dates, units, intended decision, uncertainty and limitations explained
+- [x] Complete README, data provenance/retrieval, notebooks, dependency versions and run order
+- [x] `results/model_comparison.csv`, `results/forecasts.csv` and labelled plots in `results/figures/`
+- [x] Forecast dates, units, intended decision, uncertainty and limitations explained
 - [ ] `docs/presentation.pdf` and contribution evidence; every member prepared for individual defence
-- [ ] External code and data acknowledged; optional deployment is ungraded
+- [x] External code and data acknowledged; optional deployment is ungraded
 - [ ] Repository accessible; checkpoint commit/tag recorded; each member ready to demonstrate work
 
 For **each** checkpoint, submit the repository link with a dated commit or tag via the lecturer-announced channel. The registration is ungraded. See `assessment_rubrics.md` for the existing criteria and five performance levels.
