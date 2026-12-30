@@ -43,10 +43,11 @@ models = {
     "Holt-Winters Additive [Post-COVID 2022+]": ExponentialSmoothing(post_covid_y, trend="add", seasonal="add", seasonal_periods=12).fit(optimized=True).forecast(h),
 }
 
-# Block 4: Compare validation MAE and RMSE
-# What: Compute MAE and RMSE on 2024-11 to 2025-04 for every model.
+# Block 4: Compare validation MAE, RMSE, and Error % (WAPE)
+# What: Compute MAE, RMSE, and Error % (MAE / Mean Actual * 100) on 2024-11 to 2025-04 for every model.
 # Why: Using the exact same validation dates and metrics lets us fairly select the best model.
 for name, pred in models.items():
     mae = np.mean(np.abs(val_y - pred))
     rmse = np.sqrt(np.mean((val_y - pred) ** 2))
-    print(f"{name:44s} | MAE = {mae:10,.2f} | RMSE = {rmse:10,.2f}")
+    err_pct = 100.0 * mae / np.mean(val_y)
+    print(f"{name:44s} | MAE = {mae:10,.2f} | RMSE = {rmse:10,.2f} | Error = {err_pct:5.2f}%")

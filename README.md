@@ -36,17 +36,17 @@ Tourism businesses, airlines, hotels, and public planners in Cambodia need sever
   - **Additional models (`04_model_implementation.ipynb`):** `ARIMA(1,1,0)`, `SARIMA(1,0,0)(0,1,0,12)`, and `Holt-Winters Additive (m=12)`, evaluated on both the full training window (`2018-01`–`2024-10`) and a post-COVID recovery window (`2022-01`–`2024-10`) to account for the `2020-2021` disruption.
 
 ## Results
-Validation (`2024-11` to `2025-04`, $h = 6$) and one-time held-out test (`2025-05` to `2025-10`, $h = 6$) metrics are recorded in [results/model_comparison.csv](results/model_comparison.csv) and summarized below:
+Validation (`2024-11` to `2025-04`, $h = 6$) and one-time held-out test (`2025-05` to `2025-10`, $h = 6$) metrics are recorded in [results/model_comparison.csv](results/model_comparison.csv) and summarized below (`Error %` is the Weighted Absolute Percentage Error, $\text{WAPE} = \frac{\text{MAE}}{\text{Mean Actual}} \times 100\%$):
 
-| Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
-|---|---:|---:|---:|---:|
-| Seasonal Naive baseline ($m=12$) | 100,995.00 | 121,179.17 | 159,578.50 | 174,787.40 |
-| Naive | 50,254.67 | 65,667.19 | 174,139.00 | 189,726.25 |
-| `ARIMA(1,1,0)` (`Full 2018+`) | 43,897.63 | 52,755.11 | 171,605.86 | 187,318.17 |
-| `SARIMA(1,0,0)(0,1,0,12)` (`Full 2018+`) | 63,429.59 | 74,384.31 | 179,066.13 | 198,210.38 |
-| `SARIMA(1,0,0)(0,1,0,12)` (`Post-COVID 2022+`) | 59,589.95 | 75,187.52 | 172,804.78 | 191,725.54 |
-| `Holt-Winters Additive (m=12)` (`Full 2018+`) | 34,052.03 | 42,193.48 | 188,777.80 | 210,006.59 |
-| `Holt-Winters Additive (m=12)` (`Post-COVID 2022+`) | 60,861.14 | 67,748.53 | 180,857.96 | 199,836.76 |
+| Model | Validation MAE | Validation RMSE | Validation Error (%) | Test MAE | Test RMSE | Test Error (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| Seasonal Naive baseline ($m=12$) | 100,995.00 | 121,179.17 | 16.25% | 159,578.50 | 174,787.40 | 40.80% |
+| Naive | 50,254.67 | 65,667.19 | 8.09% | 174,139.00 | 189,726.25 | 44.52% |
+| `ARIMA(1,1,0)` (`Full 2018+`) | 43,897.63 | 52,755.11 | 7.06% | 171,605.86 | 187,318.17 | 43.88% |
+| `SARIMA(1,0,0)(0,1,0,12)` (`Full 2018+`) | 63,429.59 | 74,384.31 | 10.21% | 179,066.13 | 198,210.38 | 45.78% |
+| `SARIMA(1,0,0)(0,1,0,12)` (`Post-COVID 2022+`) | 59,589.95 | 75,187.52 | 9.59% | 172,804.78 | 191,725.54 | 44.18% |
+| `Holt-Winters Additive (m=12)` (`Full 2018+`) | 34,052.03 | 42,193.48 | 5.48% | 188,777.80 | 210,006.59 | 48.27% |
+| `Holt-Winters Additive (m=12)` (`Post-COVID 2022+`) | 60,861.14 | 67,748.53 | 9.79% | 180,857.96 | 199,836.76 | 46.24% |
 
 ## Final forecast and decision support
 Future 6-month forecasts for `2025-11` to `2026-04` (with 80% and 95% prediction intervals) are saved in [results/forecasts.csv](results/forecasts.csv) and plotted in [06_final_forecast.png](results/figures/06_final_forecast.png). Simple role-based Python scripts and explanations for each team member are available in [scripts/](scripts/README.md).

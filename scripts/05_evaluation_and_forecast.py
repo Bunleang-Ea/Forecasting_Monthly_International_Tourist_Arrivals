@@ -27,7 +27,8 @@ hw_test = ExponentialSmoothing(train_val_y, trend="add", seasonal="add", seasona
 for name, pred in [("Test Seasonal Naive (m=12)", snaive_test), ("Test Holt-Winters Additive", hw_test)]:
     mae = np.mean(np.abs(test_y - pred))
     rmse = np.sqrt(np.mean((test_y - pred) ** 2))
-    print(f"{name:28s} | MAE = {mae:10,.2f} | RMSE = {rmse:10,.2f}")
+    err_pct = 100.0 * mae / np.mean(test_y)
+    print(f"{name:28s} | MAE = {mae:10,.2f} | RMSE = {rmse:10,.2f} | Error = {err_pct:5.2f}%")
 
 # Block 3: Generate the final 6-month future forecast (2025-11 to 2026-04)
 # What: Refit the same frozen Holt-Winters procedure on all 94 months and forecast 6 months ahead.
