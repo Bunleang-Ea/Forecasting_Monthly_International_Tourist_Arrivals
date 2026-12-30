@@ -12,6 +12,7 @@ This folder stores generated plots, validation/test comparison metrics, and fina
 - `figures/04_model_validation.png`: Validation comparison across baselines, `ARIMA(1,1,0)`, `SARIMA(1,0,0)(0,1,0,12)`, and `Holt-Winters Additive (m=12)`.
 - `figures/05_validation_errors.png`: Monthly validation errors (`Actual - Forecast`) for `Seasonal Naive` vs. `Holt-Winters Additive`.
 - `figures/05_test_evaluation.png`: Held-out test evaluation (`2025-05` to `2025-10`) for `Seasonal Naive (m=12)` vs. frozen `Holt-Winters Additive (m=12)`.
+- `figures/05_all_models_test_comparison.png`: Supplementary test-window comparison across all 7 models (`2025-05` to `2025-10`).
 - `figures/05_residual_diagnostics.png`: In-sample residuals of the `Holt-Winters Additive (m=12)` model (`2018-01` to `2025-04`).
 - `figures/06_final_forecast.png`: Final 6-month future forecast (`2025-11` to `2026-04`) with 80% and 95% prediction intervals.
 - `model_comparison.csv`: Validation and held-out test MAE/RMSE across candidate models under the same 6-month forecast protocol.

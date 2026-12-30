@@ -41,12 +41,12 @@ Validation (`2024-11` to `2025-04`, $h = 6$) and one-time held-out test (`2025-0
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
 |---|---:|---:|---:|---:|
 | Seasonal Naive baseline ($m=12$) | 100,995.00 | 121,179.17 | 159,578.50 | 174,787.40 |
-| Naive | 50,254.67 | 65,667.19 | — | — |
-| `ARIMA(1,1,0)` (`Full 2018+`) | 43,897.63 | 52,755.11 | — | — |
-| `SARIMA(1,0,0)(0,1,0,12)` (`Full 2018+`) | 63,429.59 | 74,384.31 | — | — |
-| `SARIMA(1,0,0)(0,1,0,12)` (`Post-COVID 2022+`) | 59,589.95 | 75,187.52 | — | — |
+| Naive | 50,254.67 | 65,667.19 | 174,139.00 | 189,726.25 |
+| `ARIMA(1,1,0)` (`Full 2018+`) | 43,897.63 | 52,755.11 | 171,605.86 | 187,318.17 |
+| `SARIMA(1,0,0)(0,1,0,12)` (`Full 2018+`) | 63,429.59 | 74,384.31 | 179,066.13 | 198,210.38 |
+| `SARIMA(1,0,0)(0,1,0,12)` (`Post-COVID 2022+`) | 59,589.95 | 75,187.52 | 172,804.78 | 191,725.54 |
 | `Holt-Winters Additive (m=12)` (`Full 2018+`) | 34,052.03 | 42,193.48 | 188,777.80 | 210,006.59 |
-| `Holt-Winters Additive (m=12)` (`Post-COVID 2022+`) | 60,861.14 | 67,748.53 | — | — |
+| `Holt-Winters Additive (m=12)` (`Post-COVID 2022+`) | 60,861.14 | 67,748.53 | 180,857.96 | 199,836.76 |
 
 ## Final forecast and decision support
 Future 6-month forecasts for `2025-11` to `2026-04` (with 80% and 95% prediction intervals) are saved in [results/forecasts.csv](results/forecasts.csv) and plotted in [06_final_forecast.png](results/figures/06_final_forecast.png). Simple role-based Python scripts and explanations for each team member are available in [scripts/](scripts/README.md).
